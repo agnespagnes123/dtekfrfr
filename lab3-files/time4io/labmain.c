@@ -23,7 +23,7 @@ void set_leds(int led_mask) {
     *led_ptr = led_mask & 0x3FF;
 }
 
-// reads switch, 10 lowest bits
+// reads switch, 10 lowest bits, cant read over 10
 int get_sw(void) {
     volatile int *sw_ptr = (volatile int *)SW_BASE;
     return (*sw_ptr) & 0x3FF;

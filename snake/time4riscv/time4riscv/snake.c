@@ -74,6 +74,7 @@ void delay(int ms) {
 }
 
 int main(void) {
+    while (1) {
     Point snake[MAX_SNAKE_LEN]; //creates array of point stryuct to store coordinates of all snake parts
     int snake_len = 2;         // Start with length 2 for now
     int dir_x = 1;             // Start moving right (X = 1, Y = 0)
@@ -151,18 +152,27 @@ int main(void) {
             // If no apple eaten, erase the last tail block and shift body forward
             draw_block(snake[snake_len - 1].x, snake[snake_len - 1].y, 0x00);
             
-            for (int i = snake_len - 1; i > 0; i--) {
+           
+        }
+         for (int i = snake_len - 1; i > 0; i--) {
                 snake[i] = snake[i - 1];
             }
-        }
 
         //Update head position on screen
         snake[0] = new_head;
         draw_block(snake[0].x, snake[0].y, 0x1C);
 
         // Control game speed (delay between frames)
-        delay(150);
+        delay(1000);
     }
-
+}
     return 0;
+}
+//outside main
+void __attribute__((interrupt)) handle_interrupt(void) {
+  
+}
+
+void labinit(void) {
+    // Initiating
 }
